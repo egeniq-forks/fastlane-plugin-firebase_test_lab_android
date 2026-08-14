@@ -4,9 +4,12 @@ require 'json'
 
 module Fastlane
   module SlackNotifier
-    def self.notify(slack_url, message, success)
+    def self.notify(slack_url, username, icon_url, pretext, message, success)
       slackArgs = Fastlane::ConfigurationHelper.parse(Fastlane::Actions::SlackAction, {
           slack_url: slack_url,
+          username: username,
+          icon_url: icon_url,
+          pretext: pretext,
           message: message,
           success: success,
           use_webhook_configured_username_and_icon: true,

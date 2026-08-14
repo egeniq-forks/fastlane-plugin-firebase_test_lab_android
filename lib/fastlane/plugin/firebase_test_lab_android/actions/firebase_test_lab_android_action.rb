@@ -60,7 +60,7 @@ module Fastlane
         # Notify to Slack
         if params[:slack_url]
           success, body = Helper.make_slack_text(json)
-          SlackNotifier.notify(params[:slack_url], body, success)
+          SlackNotifier.notify(params[:slack_url], params[:username], params[:icon_url], params[:pretext], body, success)
         end
 
         # Notify to Github
