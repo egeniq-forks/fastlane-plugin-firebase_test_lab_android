@@ -12,7 +12,6 @@ module Fastlane
           pretext: pretext,
           message: message,
           success: success,
-          use_webhook_configured_username_and_icon: true,
           default_payloads: [:git_branch, :git_author, :last_git_commit]
       })
       Fastlane::Actions::SlackAction.run(slackArgs)
